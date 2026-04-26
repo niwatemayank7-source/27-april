@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Archuu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #ff9a9e, #fecfef, #ffd1dc);
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+}
+
+/* Background animation */
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Progress Bar */
+#progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    width: 0%;
+    background: #ff2e63;
+    z-index: 1000;
+    transition: 0.4s;
+}
+
+/* Pages */
+.page {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+    animation: fade 0.8s ease;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: scale(0.95);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.35);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    max-width: 700px;
+}
+
+/* Text */
+h1, h2 {
+    color: #b30059;
+}
+
+p {
+    color: #4a0d2f;
+    font-weight: 500;
+}
+
+/* Button */
+button {
+    padding: 12px 25px;
+    border: none;
+    background: #ff2e63;
+    color: white;
+    font-size: 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Big icons */
+.big { font-size: 80px; }
+
+/* Hearts */
+.heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+@keyframes floatUp {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-110vh);}
+}
+
+/* Sparkles */
+.sparkle {
+    position: absolute;
+    font-size: 18px;
+    animation: blink 2s infinite;
+}
+@keyframes blink {
+    0%,100% {opacity: 0;}
+    50% {opacity: 1;}
+}
+
+/* Letter */
+#letter {
+    line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div id="progress"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<div class="card">
+<h1>✨ For My Archuu ✨</h1>
+<p class="big">💖🎈</p>
+<button onclick="nextPage()">Start ❤️</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<div class="card">
+<h2>🏫 Our College Memories</h2>
+<p>Those 2 years in college with you were the best part of my life ❤️</p>
+<p>Every small moment we spent together is still fresh in my heart.</p>
+<p>You made those days unforgettable and full of happiness.</p>
+<p class="big">💞✨</p>
+<button onclick="nextPage()">Next ➡️</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<div class="card">
+<h2>💌 My Heart</h2>
+<p id="letter"></p>
+<button onclick="nextPage()">Next ➡️</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<div class="card">
+<h2>🎂 Make a Wish</h2>
+<div class="big" onclick="cutCake()">🎂✨</div>
+<p id="cakeMsg"></p>
+<button onclick="nextPage()">Final Surprise 🎁</button>
+</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+<div class="card">
+<h1>🎉 Happy Birthday My Love ❤️ 🎉</h1>
+<p class="big">💖🎈✨</p>
+</div>
+</div>
+
+<script>
+let currentPage = 1;
+
+/* Navigation */
+function nextPage(){
+    document.getElementById("page" + currentPage).classList.remove("active");
+    currentPage++;
+    document.getElementById("page" + currentPage).classList.add("active");
+
+    document.getElementById("progress").style.width = (currentPage-1)*25 + "%";
+
+    if(currentPage === 3) typeText();
+    if(currentPage === 5){
+        hearts();
+        sparkles();
+    }
+}
+
+/* Love Letter */
+let text = `Archuu, these 4 years with you are the most beautiful journey of my life. 
+And those 2 years in college were truly magical. 
+Every moment with you became a memory I will always cherish. 
+You made my life brighter and happier. 
+You are my peace, my happiness, my everything. 
+Your smile means the world to me. 
+I feel lucky every day to have you. 
+This is just the beginning of our forever. 
+I promise to always stand by you. 
+Happy Birthday my love ❤️`;
+
+let i = 0;
+function typeText(){
+    let speed = setInterval(()=>{
+        if(i < text.length){
+            document.getElementById("letter").innerHTML += text.charAt(i);
+            i++;
+        } else clearInterval(speed);
+    },35);
+}
+
+/* Cake */
+function cutCake(){
+    document.getElementById("cakeMsg").innerHTML="🎉 Cake Cut! Love You ❤️";
+}
+
+/* Hearts */
+function hearts(){
+    for(let i=0;i<20;i++){
+        let h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="💖";
+        h.style.left=Math.random()*100+"vw";
+        h.style.animationDuration=(4+Math.random()*3)+"s";
+        document.body.appendChild(h);
+    }
+}
+
+/* Sparkles */
+function sparkles(){
+    for(let i=0;i<15;i++){
+        let s=document.createElement("div");
+        s.className="sparkle";
+        s.innerHTML="✨";
+        s.style.left=Math.random()*100+"vw";
+        s.style.top=Math.random()*100+"vh";
+        document.body.appendChild(s);
+    }
+}
+</script>
+
+</body>
+</html>
